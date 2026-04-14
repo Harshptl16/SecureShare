@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+    <h3 class="mb-3">Upload Secure File</h3>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <input type="file" class="form-control" name="file" required>
+        </div>
+
+        <div class="mb-3">
+            <input type="password" class="form-control" name="password" placeholder="Set Password" required>
+        </div>
+
+        <button class="btn btn-primary w-100">Upload</button>
+    </form>
+
+    <div id="linkBox" class="alert alert-success mt-3 d-none"></div>
+</div>
+
+<script>
+document.getElementById("uploadForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let formData = new FormData(this);
+
+    fetch("/", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        let box = document.getElementById("linkBox");
+        box.classList.remove("d-none");
+        box.innerHTML = `<strong>Download Link:</strong> <a href="${data.link}">${data.link}</a>`;
+    });
+});
+</script>
+
+{% endblock %}

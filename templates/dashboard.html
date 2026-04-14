@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">📊 My Files</h3>
+
+<div class="card shadow p-3">
+<table class="table table-hover">
+<thead class="table-dark">
+<tr>
+    <th>File</th>
+    <th>Downloads</th>
+    <th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+{% for file in files %}
+<tr>
+    <td>{{ file.file.name }}</td>
+
+    <td>{{ file.download_count }}/{{ file.max_downloads }}</td>
+
+    <td>
+        {% if file.is_expired %}
+            <span class="badge bg-danger">Expired</span>
+        {% elif file.download_count >= file.max_downloads %}
+            <span class="badge bg-warning">Used</span>
+        {% else %}
+            <span class="badge bg-success">Active</span>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+{% endblock %}
